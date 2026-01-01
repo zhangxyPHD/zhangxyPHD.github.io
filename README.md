@@ -1,95 +1,79 @@
 # Dr. Xiangyu Zhang - Academic Portfolio Website
 
-A professional academic website built with React, Vite, and Tailwind CSS. Configured for deployment to GitHub Pages.
+A simple, static HTML website ready to deploy to GitHub Pages.
 
-## 🚀 Quick Start
+## 🚀 Quick Deployment to GitHub Pages
 
-### Prerequisites
-- Node.js 18+
-- pnpm (or npm/yarn)
+### Step 1: Clone or Create Repository
 
-### Local Development
+If you haven't created the repository yet:
+1. Go to GitHub and create a new repository named `zhangxyphd.github.io`
+2. Make it public
 
+### Step 2: Upload Files
+
+Option A - Using Git (Recommended):
 ```bash
-# Install dependencies
-pnpm install
+# Clone your repository
+git clone https://github.com/zhangxyphd/zhangxyphd.github.io.git
+cd zhangxyphd.github.io
 
-# Start dev server
-pnpm dev
+# Copy all files from this folder to your repository
+# (Copy index.html, css/, js/, images/ folders)
 
-# Open http://localhost:3000
+# Add, commit, and push
+git add .
+git commit -m "Initial commit: Academic website"
+git push origin main
 ```
 
-### Build for Production
+Option B - Direct Upload:
+1. Go to your GitHub repository
+2. Click "Add file" → "Upload files"
+3. Drag and drop all files and folders from this directory
 
-```bash
-pnpm build
+### Step 3: Access Your Website
+
+Your website will be live at:
+```
+https://zhangxyphd.github.io/
 ```
 
-The output will be in the `dist/` folder.
+## 📝 Customizing Content
 
-## 📦 Deploy to GitHub Pages
-
-### Option 1: Automated Deployment with GitHub Actions
-
-1. Push code to GitHub repository `zhangxyPHD/zhangxyPHD.github.io`
-2. GitHub Actions will automatically build and deploy
-
-The site will be live at: `https://zhangxyPHD.github.io/`
-
-### Option 2: Manual Deployment
-
-```bash
-# Build the project
-pnpm build
-
-# Deploy the dist folder to your GitHub Pages
-```
-
-## 📝 Customize Content
-
-Edit `/client/src/pages/Home.tsx` to update:
+Edit `index.html` to update:
 - Personal information
 - Research descriptions
 - Publications
 - Team members
 - Contact details
 
-## 🖼️ Update Images
+## 🖼️ Updating Images
 
-Replace images in `/client/public/images/`:
-- `hero-background.png` - Hero section
-- `research-*.png/.jpg` - Research section images
+Replace images in the `images/` folder:
+- `hero-background.png` - Hero section background
+- `research-1.png` to `research-4.jpg` - Research area images
 - `team-pattern.png` - Team section background
-- `contact-visual.png` - Contact section
+- `contact-visual.png` - Contact section visual
 
-## 🎨 Design Customization
+## 🎨 Styling
 
-Edit `/client/src/index.css` to change:
-- Color scheme
-- Typography
+Modify `css/style.css` to customize:
+- Colors (CSS variables at the top)
+- Fonts
 - Spacing and layout
 
-## 📁 Project Structure
+## 📱 Responsive Design
 
-```
-client/
-├── public/images/      # Image assets
-├── src/
-│   ├── components/     # Reusable components
-│   ├── pages/
-│   │   └── Home.tsx   # Main page
-│   └── index.css      # Global styles
-```
+The website is fully responsive and works on:
+- Desktop browsers
+- Tablets
+- Mobile phones
 
-## 🔧 Technologies
+## ✅ No Build Required
 
-- React 19
-- Vite
-- Tailwind CSS 4
-- shadcn/ui
-- TypeScript
+This is pure HTML/CSS/JavaScript - no build process needed!
 
 ---
 
-Built with ❤️ for academic excellence
+**Ready to deploy? Just push to GitHub!** 🎉
