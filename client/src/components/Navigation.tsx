@@ -1,10 +1,3 @@
-/* 
-Design: Scientific Minimalism - Horizontal navigation with smooth scrolling
-Typography: Space Grotesk for nav items
-Layout: Fixed top navigation with backdrop blur
-*/
-
-import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
@@ -19,7 +12,6 @@ const navItems = [
 ];
 
 export default function Navigation() {
-  const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (href: string) => {
@@ -34,7 +26,6 @@ export default function Navigation() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="container mx-auto">
         <div className="flex items-center justify-between h-16">
-          {/* Logo/Name */}
           <button
             onClick={() => handleNavClick("#home")}
             className="text-xl font-bold text-foreground hover:text-primary transition-colors"
@@ -43,7 +34,6 @@ export default function Navigation() {
             Dr. Xiangyu Zhang
           </button>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <Button
@@ -58,7 +48,6 @@ export default function Navigation() {
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
           <Button
             variant="ghost"
             size="icon"
@@ -69,7 +58,6 @@ export default function Navigation() {
           </Button>
         </div>
 
-        {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-2">
