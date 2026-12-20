@@ -61,6 +61,14 @@ h3 { text-wrap: balance; }
 .intro { max-width: 36rem; margin-top: 1.35rem; line-height: 1.7; color: #d0dff1; font-size: 1.1rem; }
 
 /* Research */
+@media (min-width: 65rem) and (min-height: 44rem) {
+  #research > div:first-child {
+    align-self: start;
+    position: sticky;
+    top: 6.5rem;
+    margin-top: 3.5rem;
+  }
+}
 .topic { position: relative; padding-left: 3.4rem; margin-top: 1.9rem; }
 .topic svg {
   position: absolute;
@@ -117,9 +125,46 @@ h3 { text-wrap: balance; }
   scroll-snap-align: start;
   scroll-margin-top: 3.5rem;
 }
+/* Let the visible study set the carousel height. */
+#studies figure.inactive { contain: size; overflow: clip; }
 figure { padding: 1.4rem 1.9rem 1.65rem; }
 figure .eyebrow { color: var(--blue); letter-spacing: .08em; font-size: .75rem; }
 figure h3 { font-size: 1.45rem; margin-top: .25rem; }
+#bubble-impact { scroll-margin-top: 7rem; }
+#impact-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border-radius: .5rem;
+  outline: 1px solid var(--line);
+  background: white;
+  object-fit: contain;
+}
+#impact-video:focus-visible { outline: 3px solid #ed9d26; }
+#impact-video:not([controls]) { cursor: pointer; }
+.movie-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .25rem;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.movie-controls input { flex: 1; width: 0; min-width: 0; height: 2.5rem; accent-color: var(--blue); cursor: pointer; }
+.movie-controls button {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--blue);
+}
+.movie-controls button:hover { background: var(--pale); }
+.movie-controls svg { display: block; margin: auto; width: 1.1rem; fill: currentColor; }
+#movie-toggle:not(.playing) .pause, #movie-toggle.playing .play { display: none; }
 fieldset { border: 0; margin-block: 1rem; min-width: 0; }
 legend { float: left; font-size: .9rem; font-weight: 600; margin-right: .7rem; line-height: 2.1rem; }
 label { display: inline-block; position: relative; cursor: pointer; }
@@ -128,11 +173,16 @@ label span { display: block; font-weight: 500; font-size: .88rem; padding: .35re
 label:hover span { background: #dcecff; }
 label input:checked + span { background: var(--blue); color: white; }
 label input:focus-visible + span { outline: 3px solid #ed9d26; outline-offset: 2px; }
+.experiment fieldset { margin: .3rem 0 1rem; }
+.experiment legend { float: none; margin: 0 auto .45rem; font-weight: 500; font-size: .85rem; color: var(--muted); line-height: 1.3; }
+.concentrations { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; text-align: center; }
+.concentrations span { padding: .45rem .25rem; }
 .plot { display: block; width: 100%; font-size: 14px; fill: var(--muted); }
 .grid { stroke: var(--line); }
 .wall { stroke: #8297ae; stroke-width: 2; }
 polyline { fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linejoin: round; }
 #bubble-bottom { stroke: var(--teal); stroke-dasharray: 7 3; }
+#movie-time { stroke: #ba4d09; stroke-width: 2; }
 .legend { display: flex; justify-content: center; gap: 1.5rem; font-size: .85rem; margin-top: .45rem; }
 .legend span::before { display: inline-block; content: ''; width: 1.4rem; margin-right: .45rem; vertical-align: middle; border-top: 3px solid var(--blue); }
 .legend span + span::before { border-top: 3px dashed var(--teal); }

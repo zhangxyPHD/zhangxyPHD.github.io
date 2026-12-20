@@ -101,11 +101,86 @@ const trials = {
 };
 
 const experiment = document.querySelector('.experiment');
+const movie = document.getElementById('impact-video');
+const marker = document.getElementById('movie-time');
+const movieControls = document.querySelector('.movie-controls');
+const playButton = document.getElementById('movie-toggle');
+const expandButton = document.getElementById('movie-expand');
+const seek = movieControls.querySelector('input');
+const clock = document.getElementById('movie-clock');
+const plotWidth = 394;
+const durationMs = 100;
+
+// Keep the controls below the frame so they never cover the bubbles.
+function useNativeControls() {
+  movie.controls = true;
+  movieControls.hidden = true;
+}
+
+function toggleMovie() {
+  if (movie.controls) return;
+  if (movie.paused) {
+    movie.play().catch(error => {
+      if (error.name !== 'AbortError') useNativeControls();
+    });
+  } else {
+    movie.pause();
+  }
+}
+
+function updatePlayButton() {
+  playButton.classList.toggle('playing', !movie.paused);
+  playButton.setAttribute('aria-label', movie.paused ? 'Play video' : 'Pause video');
+}
+
+playButton.addEventListener('click', toggleMovie);
+movie.addEventListener('click', toggleMovie);
+movie.addEventListener('play', updatePlayButton);
+movie.addEventListener('pause', updatePlayButton);
+seek.addEventListener('input', () => { movie.currentTime = seek.valueAsNumber; });
+expandButton.hidden = !(document.fullscreenEnabled || movie.webkitEnterFullscreen);
+expandButton.addEventListener('click', () => {
+  if (document.fullscreenEnabled) {
+    movie.requestFullscreen().catch(useNativeControls);
+  } else {
+    movie.webkitEnterFullscreen();
+  }
+});
+movie.addEventListener('fullscreenchange', () => {
+  movie.controls = document.fullscreenElement === movie;
+});
+movie.controls = false;
+movieControls.hidden = false;
+
+function formatTime(seconds) {
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+}
+
+// The 25 fps movie advances by 0.2 ms of experimental time per frame.
+function updateMovieTime() {
+  seek.value = movie.currentTime;
+  clock.textContent = formatTime(movie.currentTime) + ' / ' + formatTime(movie.duration);
+  const ms = Math.min(durationMs, movie.currentTime * 25 * 0.2);
+  marker.setAttribute('transform', 'translate(' + ms * plotWidth / durationMs + ' 0)');
+  marker.setAttribute('visibility', ms > 0 ? 'visible' : 'hidden');
+}
+
+function setMovieDuration() {
+  seek.max = movie.duration;
+  seek.disabled = false;
+  updateMovieTime();
+}
+
+if (movie.readyState >= 1) setMovieDuration();
+movie.addEventListener('loadedmetadata', setMovieDuration);
+movie.addEventListener('timeupdate', updateMovieTime);
+movie.addEventListener('seeked', updateMovieTime);
+
 function showTrial() {
   const trial = trials[experiment.querySelector('input:checked').value];
   // The wall is at the top of the plot. Positive distance runs downwards.
   for (const side of ['top', 'bottom']) {
-    const points = trial[side].map((mm, ms) => [ms * 394 / 100, mm * 28].join(','));
+    const points = trial[side].map((mm, ms) => [ms * plotWidth / durationMs, mm * 28].join(','));
     document.getElementById('bubble-' + side).setAttribute('points', points.join(' '));
   }
   document.getElementById('observation').textContent = trial.observation;
@@ -142,8 +217,14 @@ studies.addEventListener('keydown', event => {
 });
 
 // Keep the selected title in sync with swipes and links to individual studies.
-studies.addEventListener('scroll', () => {
+function updateStudy() {
   const current = activeStudy();
-  choices.forEach((button, index) => button.setAttribute('aria-pressed', index === current));
-});
+  if (current !== 0 && !movie.paused) movie.pause();
+  choices.forEach((button, index) => {
+    button.setAttribute('aria-pressed', index === current);
+    studies.children[index].classList.toggle('inactive', index !== current);
+  });
+}
+studies.addEventListener('scroll', updateStudy);
+updateStudy();
 controls.hidden = false;

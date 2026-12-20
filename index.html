@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Interface Lab</title>
-  <meta name="description" content="Open Interface Lab, managed by Xiangyu Zhang, studies how bubbles and droplets interact with surfaces using high-speed imaging, simulations and machine learning.">
+  <meta name="description" content="Open Interface Lab, managed by Xiangyu Zhang, studies interfacial dynamics in droplets, bubbles, and other fluid systems.">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
@@ -34,7 +34,7 @@
       <div class="container">
         <h1>Open Interface Lab</h1>
         <p class="manager">Managed by Xiangyu Zhang <span lang="zh-Hans">张翔宇</span></p>
-        <p class="intro">We study how bubbles and droplets interact with solid surfaces. We use high-speed imaging, simulations and machine learning to explain why bubbles bounce or stick, when merging nanobubbles jump, and what determines the shape of a resting droplet.</p>
+        <p class="intro">We use high-speed imaging, simulations, and machine learning to study fluid interfaces, especially in droplets and bubbles. Our goal is to infer hidden physical processes from limited observations and pinpoint what determines the outcome.</p>
       </div>
     </section>
 
@@ -70,16 +70,35 @@
           </button>
         </div>
         <div id="studies" tabindex="0" role="group" aria-label="Scroll horizontally to compare studies">
-          <figure id="materials" aria-labelledby="impact-title">
+          <figure id="materials" aria-labelledby="bubble-impact">
             <p class="eyebrow">Nature Communications · 2026</p>
-            <h3 id="impact-title"><a href="#bubble-impact">When bubbles bounce or stick</a></h3>
-            <p>We filmed a bubble with a radius of 2 mm rising toward a horizontal wall. See how adding glycerol to water changes the rebound.</p>
+            <h3 id="bubble-impact"><a href="#bubble-impact-paper">When bubbles bounce or stick</a></h3>
+            <video id="impact-video" width="2368" height="1008" controls playsinline muted preload="metadata" poster="images/NC-SM1-poster.jpg"
+                   aria-label="High-speed footage of bubbles with a 2 mm radius approaching a wall in 10%, 50% and 80% glycerol, from left to right">
+              <source src="images/NC-SM1.mp4" type="video/mp4">
+              <a href="images/NC-SM1.mp4">Watch the bubble impact experiment (MP4)</a>
+            </video>
+            <div class="movie-controls" hidden>
+              <button type="button" id="movie-toggle" aria-label="Play video" aria-controls="impact-video">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="play" d="M5 2 18 10 5 18Z"/>
+                  <path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/>
+                </svg>
+              </button>
+              <input type="range" min="0" step="0.04" value="0" aria-label="Video position in seconds" disabled>
+              <span id="movie-clock">0:00</span>
+              <button type="button" id="movie-expand" aria-label="Full screen" aria-controls="impact-video">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
             <div class="experiment" hidden>
               <fieldset>
-                <legend>Glycerol concentration</legend>
-                <label><input type="radio" name="glycerol" value="10" checked><span>10%</span></label>
-                <label><input type="radio" name="glycerol" value="50"><span>50%</span></label>
-                <label><input type="radio" name="glycerol" value="80"><span>80%</span></label>
+                <legend>Glycerol concentration · 2 mm bubble radius</legend>
+                <div class="concentrations">
+                  <label><input type="radio" name="glycerol" value="10" checked><span>10%</span></label>
+                  <label><input type="radio" name="glycerol" value="50"><span>50%</span></label>
+                  <label><input type="radio" name="glycerol" value="80"><span>80%</span></label>
+                </div>
               </fieldset>
               <svg class="plot" viewBox="0 0 440 216" role="img" aria-label="Measured distances from the wall to the top and bottom of the bubble over 100 milliseconds" aria-describedby="observation">
                 <text x="0" y="14">Distance from wall (mm)</text>
@@ -95,13 +114,14 @@
                   </g>
                   <polyline id="bubble-top"/>
                   <polyline id="bubble-bottom"/>
+                  <path id="movie-time" d="M0 0V140" visibility="hidden"/>
                 </g>
               </svg>
               <div class="legend"><span>Bubble top</span><span>Bubble bottom</span></div>
               <p id="observation" aria-live="polite"></p>
             </div>
             <figcaption>
-              <p>Zhang, Xu, Wang &amp; Liew · Fig. 1b data</p>
+              <p>Zhang, Xu, Wang &amp; Liew · Supplementary Movie 1 &amp; Fig. 1b</p>
               <a href="https://doi.org/10.5281/zenodo.18787561">Source data ↗</a>
               <a href="https://github.com/zhangxyPHD/When-bubbles-bounce-or-stick">Simulation code ↗</a>
             </figcaption>
@@ -182,13 +202,13 @@
           </div>
           <a class="metric" href="https://dizin.docent.com.tr/en/dergiler/00457825">2025 JIF 7.6 · Q1</a>
         </article>
-        <article id="bubble-impact">
+        <article id="bubble-impact-paper">
           <time datetime="2026">2026</time>
           <div>
             <h3><a href="https://doi.org/10.1038/s41467-026-70921-2">When bubbles bounce or stick</a></h3>
             <p><strong>Xiangyu Zhang</strong><sup>†</sup>, Zhenbo Xu<sup>†</sup>, Steven Wang, Kim Meow Liew</p>
             <p><cite>Nature Communications</cite> 17, 4283</p>
-            <p class="note">† Equal contributions · <a href="#materials">Experiment, data and code</a></p>
+            <p class="note">† Equal contributions · <a href="#bubble-impact">Video, data and code</a></p>
           </div>
           <a class="metric" href="https://www.nature.com/ncomms/ncomms/journal-impact">2025 JIF 18.1 · Q1</a>
         </article>
