@@ -2,314 +2,308 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr. Xiangyu Zhang - Academic Portfolio</title>
-  <meta name="description" content="Dr. Xiangyu Zhang - Ph.D. Researcher in Fluid Dynamics, City University of Hong Kong. Specializing in droplet-bubble two-phase flow research.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Interface Lab</title>
+  <meta name="description" content="Open Interface Lab, managed by Xiangyu Zhang, studies how bubbles and droplets interact with surfaces using high-speed imaging, simulations and machine learning.">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav>
+  <nav aria-label="Main">
     <div class="container">
-      <a class="logo" onclick="document.querySelector('#home').scrollIntoView({behavior:'smooth'})">Dr. Xiangyu Zhang</a>
-      <button class="menu-toggle">☰</button>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
+      <a class="logo" href="#home">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <circle cx="13" cy="22" r="10.5"/><circle cx="26" cy="8" r="5.5"/><circle cx="31" cy="23" r="2.5"/>
+        </svg>
+        Open Interface Lab
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+      <ul id="nav-links">
         <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
-        <li><a href="#team">Team</a></li>
-        <li><a href="#materials">Materials</a></li>
+        <li><a href="#education">Experience &amp; Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <section id="home">
-    <div class="container">
-      <div class="content">
-        <h1>Xiangyu Zhang</h1>
-        <p class="subtitle">Ph.D. Researcher in Fluid Dynamics</p>
-        <p class="institution">City University of Hong Kong</p>
-        
-        <div class="research-tags">
-          <div class="tag">🧪 Droplet Dynamics</div>
-          <div class="tag">💨 Bubble Flow</div>
-          <div class="tag">🌊 Two-Phase Flow</div>
+  <main>
+    <section id="home">
+      <div class="container">
+        <h1>Open Interface Lab</h1>
+        <p class="manager">Managed by Xiangyu Zhang <span lang="zh-Hans">张翔宇</span></p>
+        <p class="intro">We study how bubbles and droplets interact with solid surfaces. We use high-speed imaging, simulations and machine learning to explain why bubbles bounce or stick, when merging nanobubbles jump, and what determines the shape of a resting droplet.</p>
+      </div>
+    </section>
+
+    <section id="research" class="container split">
+      <div>
+        <h2>Research interests</h2>
+        <div class="topic">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4C9 9 3 15 3 20a8 8 0 0 0 16 0c0-5-6-11-8-16Z"/><circle cx="24" cy="8" r="4"/><circle cx="26" cy="20" r="2"/></svg>
+          <h3>Bubble and droplet dynamics</h3>
+          <p>I study how viscosity, surface tension and gravity determine whether a bubble bounces, stays near a wall or breaks up.</p>
         </div>
+        <div class="topic">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8c10-8 18 8 28 0M2 16c10-8 18 8 28 0M2 24c10-8 18 8 28 0"/></svg>
+          <h3>Two-phase flow simulations</h3>
+          <p>I simulate rising bubbles and train models on the results to predict how a bubble’s speed, position and shape change through successive impacts.</p>
+        </div>
+        <div class="topic">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="25" cy="8" r="3"/><circle cx="25" cy="24" r="3"/><path d="M9 8h13M9 24h13M8 10l15 12M8 22l15-12"/></svg>
+          <h3>Machine learning for simulation</h3>
+          <p>I use physics-informed machine learning to predict the shape of a drop on a surface and infer its contact angle from the outline. I’m also interested in agent models and physics-informed neural networks.</p>
+        </div>
+      </div>
 
-        <p class="description">
-          My research focuses on the fundamental understanding of droplet-bubble two-phase flow phenomena, 
-          combining experimental investigation with computational modeling to advance knowledge in multiphase 
-          fluid dynamics. Through high-speed imaging, numerical simulation, and theoretical analysis, I explore 
-          the complex interactions between liquid droplets and gas bubbles in various flow regimes, with applications 
-          ranging from industrial processes to environmental systems.
-        </p>
-
-        <div class="button-group">
-          <button class="btn btn-primary" onclick="document.querySelector('#research').scrollIntoView({behavior:'smooth'})">
-            Explore Research
+      <div class="research-carousel" role="region" aria-label="Featured research">
+        <div class="study-controls" hidden>
+          <button type="button" data-step="-1" aria-label="Previous study" aria-controls="studies">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
           </button>
-          <button class="btn btn-outline" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">
-            Get in Touch
+          <button type="button" aria-controls="materials" aria-pressed="true">Bubble impact</button>
+          <button type="button" aria-controls="nanobubbles" aria-pressed="false">Nanobubbles</button>
+          <button type="button" data-step="1" aria-label="Next study" aria-controls="studies">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
           </button>
         </div>
-      </div>
-    </div>
-  </section>
+        <div id="studies" tabindex="0" role="group" aria-label="Scroll horizontally to compare studies">
+          <figure id="materials" aria-labelledby="impact-title">
+            <p class="eyebrow">Nature Communications · 2026</p>
+            <h3 id="impact-title"><a href="#bubble-impact">When bubbles bounce or stick</a></h3>
+            <p>We filmed a bubble with a radius of 2 mm rising toward a horizontal wall. See how adding glycerol to water changes the rebound.</p>
+            <div class="experiment" hidden>
+              <fieldset>
+                <legend>Glycerol concentration</legend>
+                <label><input type="radio" name="glycerol" value="10" checked><span>10%</span></label>
+                <label><input type="radio" name="glycerol" value="50"><span>50%</span></label>
+                <label><input type="radio" name="glycerol" value="80"><span>80%</span></label>
+              </fieldset>
+              <svg class="plot" viewBox="0 0 440 216" role="img" aria-label="Measured distances from the wall to the top and bottom of the bubble over 100 milliseconds" aria-describedby="observation">
+                <text x="0" y="14">Distance from wall (mm)</text>
+                <g transform="translate(28 35)">
+                  <path class="grid" d="M0 28H394M0 56H394M0 84H394M0 112H394M0 140H394"/>
+                  <path class="wall" d="M0 0H394"/>
+                  <g text-anchor="end" transform="translate(-9 5)">
+                    <text>0</text><text y="28">1</text><text y="56">2</text><text y="84">3</text><text y="112">4</text><text y="140">5</text>
+                  </g>
+                  <g text-anchor="middle" transform="translate(0 160)">
+                    <text>0</text><text x="78.8">20</text><text x="157.6">40</text><text x="236.4">60</text><text x="315.2">80</text><text x="394">100</text>
+                    <text x="197" y="19">Time (ms)</text>
+                  </g>
+                  <polyline id="bubble-top"/>
+                  <polyline id="bubble-bottom"/>
+                </g>
+              </svg>
+              <div class="legend"><span>Bubble top</span><span>Bubble bottom</span></div>
+              <p id="observation" aria-live="polite"></p>
+            </div>
+            <figcaption>
+              <p>Zhang, Xu, Wang &amp; Liew · Fig. 1b data</p>
+              <a href="https://doi.org/10.5281/zenodo.18787561">Source data ↗</a>
+              <a href="https://github.com/zhangxyPHD/When-bubbles-bounce-or-stick">Simulation code ↗</a>
+            </figcaption>
+          </figure>
 
-  <!-- Research Section -->
-  <section id="research">
+          <figure id="nanobubbles" aria-labelledby="nanobubble-title">
+            <p class="eyebrow">Physical Review Letters · 2025</p>
+            <h3 id="nanobubble-title"><a href="https://doi.org/10.1103/s5pj-vmq8">Why and When Merging Surface Nanobubbles Jump</a></h3>
+            <p>We simulated two nanobubbles, each with a radius of 10 nm. Does the merged bubble lift off the surface?</p>
+            <fieldset>
+              <legend>Gas-side contact angle</legend>
+              <label><input type="radio" name="angle" value="137"><span>137°</span></label>
+              <label><input type="radio" name="angle" value="150" checked><span>150°</span></label>
+            </fieldset>
+            <svg class="schematic" viewBox="0 0 440 222" role="img" aria-label="Schematic of two nanobubbles merging on a solid surface" aria-describedby="outcome">
+              <defs>
+                <radialGradient id="bubble-fill" cx=".32" cy=".25" r=".8">
+                  <stop stop-color="white"/>
+                  <stop offset=".68" stop-color="#c5ebff"/>
+                  <stop offset="1" stop-color="#85c4f7"/>
+                </radialGradient>
+                <g id="substrate">
+                  <rect width="190" height="180" rx="12" fill="#eff7ff"/>
+                  <path d="M0 168h190" stroke="#6f859f" stroke-width="3"/>
+                </g>
+                <path id="cap-137" d="M-25.9 0a38 38 0 1 1 51.8 0Z"/>
+                <path id="cap-150" d="M-19 0a38 38 0 1 1 38 0Z"/>
+              </defs>
+              <use href="#substrate"/>
+              <use href="#substrate" x="250"/>
+              <text x="95" y="28">Before merging</text>
+              <text x="345" y="28">After merging</text>
+              <path d="M203 105h33m-10-10 10 10-10 10" stroke="currentColor" stroke-width="2.5" fill="none"/>
+              <g fill="url(#bubble-fill)" stroke="#146abf" stroke-width="2">
+                <g class="attached">
+                  <use href="#cap-137" x="55" y="168"/>
+                  <use href="#cap-137" x="135" y="168"/>
+                  <use href="#cap-137" transform="translate(345 168) scale(1.38)"/>
+                </g>
+                <g class="jumping">
+                  <use href="#cap-150" x="55" y="168"/>
+                  <use href="#cap-150" x="135" y="168"/>
+                  <circle cx="345" cy="96" r="53"/>
+                  <path d="M418 143v-40m-8 8 8-8 8 8" fill="none" stroke="#047c74" stroke-width="2.5"/>
+                </g>
+              </g>
+              <text x="95" y="205">Two bubbles</text>
+              <text class="attached" x="345" y="205">Stays attached</text>
+              <text class="jumping" x="345" y="205" fill="#047c74">Jumps off</text>
+            </svg>
+            <div id="outcome" aria-live="polite">
+              <p class="attached">At 137°, the merged bubble stays on the surface. Less pressure energy is available to overcome viscous losses.</p>
+              <p class="jumping">At 150°, the merged bubble jumps. As the gas expands, it releases enough pressure energy to lift the bubble off the surface.</p>
+            </div>
+            <figcaption>
+              <p>Yixin Zhang, Xiangyu Zhang &amp; Detlef Lohse · Fig. 4a · Schematic, not to scale</p>
+              <a href="https://doi.org/10.1103/s5pj-vmq8">Read paper ↗</a>
+              <a href="https://arxiv.org/pdf/2509.22934#page=4">Preprint PDF ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Publications</h2>
+          <a class="download" href="publications.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
+        <article id="sessile-drops">
+          <time datetime="2027-03">2027</time>
+          <div>
+            <h3><a href="https://doi.org/10.1016/j.cma.2026.119646">A physics-informed machine learning framework for equilibrium sessile-drop shapes</a></h3>
+            <p><strong>Xiangyu Zhang</strong>, J. X. Liew, K. M. Liew</p>
+            <p><cite>Computer Methods in Applied Mechanics and Engineering</cite> 465, 119646</p>
+            <p class="note">Published online 3 December 2026 · March 2027 issue</p>
+          </div>
+          <a class="metric" href="https://dizin.docent.com.tr/en/dergiler/00457825">2025 JIF 7.6 · Q1</a>
+        </article>
+        <article id="bubble-impact">
+          <time datetime="2026">2026</time>
+          <div>
+            <h3><a href="https://doi.org/10.1038/s41467-026-70921-2">When bubbles bounce or stick</a></h3>
+            <p><strong>Xiangyu Zhang</strong><sup>†</sup>, Zhenbo Xu<sup>†</sup>, Steven Wang, Kim Meow Liew</p>
+            <p><cite>Nature Communications</cite> 17, 4283</p>
+            <p class="note">† Equal contributions · <a href="#materials">Experiment, data and code</a></p>
+          </div>
+          <a class="metric" href="https://www.nature.com/ncomms/ncomms/journal-impact">2025 JIF 18.1 · Q1</a>
+        </article>
+        <article>
+          <time datetime="2025">2025</time>
+          <div>
+            <h3><a href="https://doi.org/10.1103/s5pj-vmq8">Why and When Merging Surface Nanobubbles Jump</a></h3>
+            <p>Yixin Zhang, <strong>Xiangyu Zhang</strong>, Detlef Lohse</p>
+            <p><cite>Physical Review Letters</cite> 135(19), 194001</p>
+            <p class="note">Editors’ Suggestion</p>
+          </div>
+          <a class="metric" href="https://journals.aps.org/prl/about">2025 JIF 9.4 · Q1</a>
+        </article>
+        <article>
+          <time datetime="2024">2024</time>
+          <div>
+            <h3><a href="https://doi.org/10.1016/j.cma.2024.117157">Machine learning predictive model for dynamic response of rising bubbles impacting on a horizontal wall</a></h3>
+            <p><strong>Xiangyu Zhang</strong>, Yang Zhang, K. M. Liew</p>
+            <p><cite>Computer Methods in Applied Mechanics and Engineering</cite> 429, 117157</p>
+          </div>
+          <a class="metric" href="https://dizin.docent.com.tr/en/dergiler/00457825">2025 JIF 7.6 · Q1</a>
+        </article>
+        <article>
+          <time datetime="2024">2024</time>
+          <div>
+            <h3><a href="https://doi.org/10.1016/j.cma.2024.116936">Machine learning enhanced exploration of bubble dynamics beneath a horizontal wall</a></h3>
+            <p><strong>Xiangyu Zhang</strong>, Jiasheng Huang, K. M. Liew</p>
+            <p><cite>Computer Methods in Applied Mechanics and Engineering</cite> 425, 116936</p>
+          </div>
+          <a class="metric" href="https://dizin.docent.com.tr/en/dergiler/00457825">2025 JIF 7.6 · Q1</a>
+        </article>
+        <article>
+          <time datetime="2024">2024</time>
+          <div>
+            <h3><a href="https://doi.org/10.1007/s12204-022-2472-z">Rigid-Membrane Method for Determining Stress Distribution of Membrane Structure Based on Laser Scanner System</a></h3>
+            <p><strong>Xiangyu Zhang</strong>, Shasha Wang, Jinghai Gong, Guozhi Qiu, Tengfei Ji</p>
+            <p><cite>Journal of Shanghai Jiaotong University (Science)</cite> 29(5), 831–844</p>
+            <p class="note">Published online 22 July 2022 · October 2024 issue</p>
+          </div>
+          <a class="metric" href="https://link.springer.com/journal/12204">EI Compendex</a>
+        </article>
+        <details>
+          <summary>Earlier publications (2)</summary>
+          <article>
+            <time datetime="2022">2022</time>
+            <div>
+              <h3><a href="https://doi.org/10.1016/j.compositesb.2022.110213">Deciphering structural biological materials: Viewing from the mechanics perspective and their prospects</a></h3>
+              <p>B. B. Yin, W. K. Sun, <strong>X. Y. Zhang</strong>, K. M. Liew</p>
+              <p><cite>Composites Part B: Engineering</cite> 245, 110213</p>
+            </div>
+          </article>
+          <article>
+            <time datetime="2022">2022</time>
+            <div>
+              <h3><a href="https://doi.org/10.1016/j.conbuildmat.2022.127540">A nonlinear constitutive model of rigid polyurethane foam considering direction-dependence and tension–compression asymmetry</a></h3>
+              <p>Gaoxiang Xu, <strong>Xiangyu Zhang</strong>, Qiang Qing, Jinghai Gong</p>
+              <p><cite>Construction and Building Materials</cite> 339, 127540</p>
+            </div>
+          </article>
+        </details>
+      </div>
+    </section>
+
+    <section id="education" class="container split">
+      <h2>Experience<br> &amp; education</h2>
+      <ol class="timeline">
+        <li>
+          <p class="date">Oct 2026 – Present</p>
+          <h3>Postdoctoral Fellow</h3>
+          <p>The Hong Kong University of Science and Technology</p>
+          <p>Department of Mechanical and Aerospace Engineering</p>
+          <p>Supervisor · <a href="https://linfu.people.ust.hk/people.html">Prof. Lin Fu</a></p>
+        </li>
+        <li>
+          <p class="date">Sep 2022 – Oct 2026</p>
+          <h3>PhD in Civil Engineering</h3>
+          <p>City University of Hong Kong</p>
+          <p>Supervisor · <a href="https://scholars.cityu.edu.hk/en/persons/kmliew/">Prof. Kim Meow Liew</a></p>
+          <p>Thesis · <a href="https://scholars.cityu.edu.hk/en/studentTheses/dynamics-of-interfacial-flows-in-complex-media/">Dynamics of Interfacial Flows in Complex Media</a></p>
+        </li>
+        <li>
+          <p class="date">2025 – 2026</p>
+          <h3>Research Visit</h3>
+          <p>Physics of Fluids, University of Twente</p>
+          <p>Supervisor · <a href="https://people.utwente.nl/d.lohse">Prof. Detlef Lohse</a></p>
+        </li>
+        <li>
+          <p class="date">2018 – 2022</p>
+          <h3>MSc in Civil Engineering</h3>
+          <p>Shanghai Jiao Tong University</p>
+          <p>Supervisor · Jinghai Gong</p>
+        </li>
+        <li>
+          <p class="date">2014 – 2018</p>
+          <h3>BEng in Civil Engineering</h3>
+          <p>Shanghai Jiao Tong University</p>
+          <p>Coursework included structural mechanics, mechanics of materials and fluid mechanics.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer id="contact">
     <div class="container">
-      <h2>Research Focus</h2>
-      <p>Investigating the fundamental mechanisms of multiphase flow through experimental and computational approaches.</p>
-
-      <div class="grid grid-2">
-        <div class="card">
-          <img src="images/research-1.png" alt="Bubble dynamics" class="card-image">
-          <h3>Bubble Dynamics in Multiphase Flow</h3>
-          <p>Investigating bubble formation, growth, coalescence, and breakup mechanisms in various flow conditions. 
-          Using advanced imaging techniques and computational fluid dynamics to understand bubble behavior.</p>
-        </div>
-
-        <div class="card">
-          <img src="images/research-2.jpg" alt="Droplet dynamics" class="card-image">
-          <h3>Droplet Formation and Interaction</h3>
-          <p>Exploring droplet generation, collision, and coalescence phenomena in gas-liquid systems. 
-          Developing predictive models for droplet size distribution and studying surface tension effects.</p>
-        </div>
-
-        <div class="card">
-          <img src="images/research-3.png" alt="CFD simulation" class="card-image">
-          <h3>Computational Fluid Dynamics Modeling</h3>
-          <p>Developing and validating advanced CFD models for two-phase flow simulation. Implementing 
-          interface tracking methods and turbulence modeling algorithms.</p>
-        </div>
-
-        <div class="card">
-          <img src="images/research-4.jpg" alt="Flow visualization" class="card-image">
-          <h3>Experimental Flow Visualization</h3>
-          <p>Utilizing high-speed imaging, particle image velocimetry (PIV), and laser-induced fluorescence 
-          techniques to visualize and quantify flow structures.</p>
-        </div>
+      <div>
+        <h2>Contact</h2>
+        <a href="mailto:zhangxiangyu911@gmail.com">zhangxiangyu911@gmail.com</a>
       </div>
-    </div>
-  </section>
-
-  <!-- Publications Section -->
-  <section id="publications">
-    <div class="container">
-      <h2>Publications</h2>
-      <p>Selected peer-reviewed publications in fluid dynamics and multiphase flow.</p>
-
-      <div style="margin-top: 3rem; display: flex; flex-direction: column; gap: 2rem;">
-        <div class="card publication-card">
-          <img src="images/research-1.png" alt="Publication" class="publication-image">
-          <div class="publication-content">
-            <h3>Experimental Investigation of Bubble Coalescence in Turbulent Two-Phase Flow</h3>
-            <p class="publication-authors"><strong>X. Zhang</strong>, J. Li, M. Wang, Y. Chen</p>
-            <p>This study presents a comprehensive experimental investigation of bubble coalescence phenomena 
-            in turbulent gas-liquid flow using high-speed imaging and advanced image processing techniques.</p>
-            <div class="publication-tags">
-              <span class="publication-tag">International Journal of Multiphase Flow</span>
-              <span class="publication-tag">2024</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card publication-card">
-          <img src="images/research-2.jpg" alt="Publication" class="publication-image">
-          <div class="publication-content">
-            <h3>Numerical Simulation of Droplet Dynamics in Microfluidic Devices</h3>
-            <p class="publication-authors"><strong>X. Zhang</strong>, R. Kumar, S. Park</p>
-            <p>A novel computational framework for simulating droplet generation and manipulation in microfluidic 
-            systems is developed with excellent agreement with experimental observations.</p>
-            <div class="publication-tags">
-              <span class="publication-tag">Physics of Fluids</span>
-              <span class="publication-tag">2023</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card publication-card">
-          <img src="images/research-3.png" alt="Publication" class="publication-image">
-          <div class="publication-content">
-            <h3>Machine Learning Approaches for Predicting Flow Regime Transitions</h3>
-            <p class="publication-authors">T. Liu, <strong>X. Zhang</strong>, H. Zhang, Q. Wu</p>
-            <p>Machine learning algorithms to predict flow regime transitions in gas-liquid systems with high accuracy.</p>
-            <div class="publication-tags">
-              <span class="publication-tag">Chemical Engineering Science</span>
-              <span class="publication-tag">2023</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card publication-card">
-          <img src="images/research-4.jpg" alt="Publication" class="publication-image">
-          <div class="publication-content">
-            <h3>Advanced PIV Techniques for Measuring Velocity Fields in Bubbly Flows</h3>
-            <p class="publication-authors"><strong>X. Zhang</strong>, A. Martinez, K. Tanaka</p>
-            <p>Enhanced particle image velocimetry methodology to accurately measure velocity fields in dense bubbly flows.</p>
-            <div class="publication-tags">
-              <span class="publication-tag">Experiments in Fluids</span>
-              <span class="publication-tag">2022</span>
-            </div>
-          </div>
-        </div>
+      <div class="profiles">
+        <a href="https://scholar.google.com/citations?user=1BXVmhgAAAAJ&amp;hl=en">Google Scholar ↗</a>
+        <a href="https://orcid.org/0000-0002-4236-7762">ORCID ↗</a>
+        <a href="https://scholars.cityu.edu.hk/en/persons/zxiangyu2/">CityUHK Scholars ↗</a>
+        <a href="https://github.com/zhangxyPHD">GitHub ↗</a>
       </div>
-    </div>
-  </section>
-
-  <!-- Team Section -->
-  <section id="team">
-    <div class="container">
-      <h2>Research Team</h2>
-      <p>Collaborative researchers working on multiphase flow dynamics.</p>
-
-      <div class="grid grid-3">
-        <div class="card team-member">
-          <div class="member-avatar">👨‍🔬</div>
-          <h3>Dr. Xiangyu Zhang</h3>
-          <p class="role">Principal Investigator</p>
-          <p>Ph.D. in Mechanical Engineering, specializing in droplet-bubble two-phase flow dynamics.</p>
-        </div>
-
-        <div class="card team-member">
-          <div class="member-avatar">👩‍🔬</div>
-          <h3>Dr. Jing Li</h3>
-          <p class="role">Postdoctoral Researcher</p>
-          <p>Expert in high-speed imaging and flow visualization techniques.</p>
-        </div>
-
-        <div class="card team-member">
-          <div class="member-avatar">👨‍💼</div>
-          <h3>Ming Wang</h3>
-          <p class="role">Ph.D. Candidate</p>
-          <p>Researching computational fluid dynamics modeling of multiphase systems.</p>
-        </div>
-
-        <div class="card team-member">
-          <div class="member-avatar">👩‍💼</div>
-          <h3>Yue Chen</h3>
-          <p class="role">Ph.D. Candidate</p>
-          <p>Investigating droplet formation and coalescence in microfluidic devices.</p>
-        </div>
-
-        <div class="card team-member">
-          <div class="member-avatar">👩‍🎓</div>
-          <h3>Sarah Johnson</h3>
-          <p class="role">Visiting Scholar</p>
-          <p>Collaborating on machine learning applications in flow pattern recognition.</p>
-        </div>
-
-        <div class="card team-member">
-          <div class="member-avatar">👨‍🎓</div>
-          <h3>Takeshi Yamamoto</h3>
-          <p class="role">Research Assistant</p>
-          <p>Supporting experimental setup and data collection.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Public Materials Section -->
-  <section id="materials">
-    <div class="container">
-      <h2>Public Materials</h2>
-      <p>Open-access resources, datasets, and educational materials for the research community.</p>
-
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>📊 Experimental Dataset: Bubble Coalescence</h3>
-          <p>High-speed imaging data of bubble coalescence events in turbulent flow. Includes raw 
-          images, processed data, and analysis scripts.</p>
-          <button class="btn btn-outline" style="width: 100%;">Download (2.3 GB)</button>
-        </div>
-
-        <div class="card">
-          <h3>📚 Lecture Notes: Multiphase Flow Fundamentals</h3>
-          <p>Comprehensive lecture notes covering the fundamentals of multiphase flow, including 
-          flow regimes, interfacial phenomena, and modeling approaches.</p>
-          <button class="btn btn-outline" style="width: 100%;">View Online</button>
-        </div>
-
-        <div class="card">
-          <h3>💻 CFD Simulation Code: Droplet Tracking</h3>
-          <p>Open-source implementation of Lagrangian particle tracking for droplet dynamics simulation. 
-          Written in Python with detailed documentation.</p>
-          <button class="btn btn-outline" style="width: 100%;">GitHub Repository</button>
-        </div>
-
-        <div class="card">
-          <h3>🔬 Tutorial: PIV Data Processing</h3>
-          <p>Step-by-step tutorial on processing particle image velocimetry data for two-phase flows. 
-          Covers image preprocessing and cross-correlation algorithms.</p>
-          <button class="btn btn-outline" style="width: 100%;">Download PDF</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <h2>Contact</h2>
-      <p>Get in touch for research collaboration, academic inquiries, or general questions.</p>
-
-      <div class="contact-grid">
-        <div class="card">
-          <h3>Contact Information</h3>
-          <div class="contact-item">
-            <div class="contact-icon">✉️</div>
-            <div class="contact-info">
-              <h4>Email</h4>
-              <a href="mailto:xiangyu.zhang@cityu.edu.hk">xiangyu.zhang@cityu.edu.hk</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📞</div>
-            <div class="contact-info">
-              <h4>Phone</h4>
-              <p>+852 3442 XXXX</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div class="contact-info">
-              <h4>Office</h4>
-              <p>Department of Mechanical Engineering<br>
-              City University of Hong Kong<br>
-              Tat Chee Avenue, Kowloon<br>
-              Hong Kong SAR</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Academic Profiles</h3>
-          <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.5rem;">🔗 Google Scholar</button>
-          <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.5rem;">🔗 ResearchGate</button>
-          <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.5rem;">🔗 ORCID</button>
-          <button class="btn btn-outline" style="width: 100%;">🔗 LinkedIn</button>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top: 2rem;">
-        <h3>Office Hours</h3>
-        <p><strong>Monday - Friday:</strong> 10:00 AM - 12:00 PM, 2:00 PM - 4:00 PM</p>
-        <p>Please email in advance to schedule a meeting. Virtual meetings via Zoom are also available.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>© 2024 Dr. Xiangyu Zhang. All rights reserved.</p>
-      <p>Department of Mechanical Engineering, City University of Hong Kong</p>
     </div>
   </footer>
-
-  <script src="js/script.js"></script>
 </body>
 </html>
